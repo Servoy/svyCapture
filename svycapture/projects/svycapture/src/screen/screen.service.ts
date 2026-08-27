@@ -4,8 +4,8 @@ import html2canvas from 'html2canvas';
 
 @Injectable()
 export class SvyCaptureScreen {
-	v: HTMLVideoElement ;
-	ccb: (...args: unknown[]) => void;
+	v!: HTMLVideoElement;
+	ccb!: (...args: unknown[]) => void;
 	
     constructor(private servoyService: ServoyPublicService) {}
 
@@ -15,7 +15,7 @@ export class SvyCaptureScreen {
 		} else {
 			classname = '.' + classname;
 		}
-		html2canvas(document.querySelector(classname), { foreignObjectRendering: false, useCORS: true }).then((canvas) => {
+		html2canvas(document.querySelector(classname) as HTMLElement, { foreignObjectRendering: false, useCORS: true }).then((canvas) => {
 			const image = canvas.toDataURL("image/png").replace("image/png", "image/octet-stream");
 			callback(image);
 		});
@@ -26,7 +26,7 @@ export class SvyCaptureScreen {
 		const canvas = document.createElement("canvas");
 		canvas.width = this.v.clientWidth * scale;
 		canvas.height = this.v.clientHeight * scale;
-		canvas.getContext('2d').drawImage(this.v, 0, 0, canvas.width, canvas.height);
+		canvas.getContext('2d')!.drawImage(this.v, 0, 0, canvas.width, canvas.height);
 		const image = canvas.toDataURL("image/png").replace("image/png", "image/octet-stream");
 
 		// stop video

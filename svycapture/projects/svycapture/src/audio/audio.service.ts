@@ -5,18 +5,18 @@ type CallableFunction = (...args: unknown[]) => void;
 
 @Injectable()
 export class SvyCaptureAudio {
-	bufferLength: number;
-	dataArray: Uint8Array<ArrayBuffer>;
-	mediaRecorder: MediaRecorder;
-	audioCtx: AudioContext;
-	analyser: AnalyserNode;
-	canvasCtx: CanvasRenderingContext2D;
-	ac: HTMLCanvasElement;
-	cc: HTMLDivElement; 
-    ccb: CallableFunction;
-    ccberr: CallableFunction;
+	bufferLength!: number;
+	dataArray!: Uint8Array<ArrayBuffer>;
+	mediaRecorder!: MediaRecorder;
+	audioCtx!: AudioContext;
+	analyser!: AnalyserNode;
+	canvasCtx!: CanvasRenderingContext2D;
+	ac!: HTMLCanvasElement;
+	cc!: HTMLDivElement; 
+    ccb!: CallableFunction;
+    ccberr!: CallableFunction;
     constraints = { audio: true };
-    chunks = [];
+    chunks: Blob[] = [];
 
     constructor(private servoyService: ServoyPublicService) {}
     
@@ -139,8 +139,8 @@ export class SvyCaptureAudio {
 			
 			document.body.appendChild(this.cc);
 
-            this.audioCtx = null;
-            this.canvasCtx = this.ac.getContext("2d");
+            this.audioCtx = null!;
+            this.canvasCtx = this.ac.getContext("2d")!;
 
 			this.ccb = cb;
 			this.ccberr = cberror;

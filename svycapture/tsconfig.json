@@ -3,10 +3,9 @@
   "compilerOptions": {
     "paths": {
       "electron": [
-        "typings/electron"
+        "./typings/electron"
       ]
     },
-    "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,

@@ -1,13 +1,11 @@
 {
   "name": "@servoy/svycapture",
-  "version": "2026.9.1",
-  "peerDependencies": {
-    "@angular/common": "^15",
-    "@angular/core": "^15"
+  "exports": {
+    ".": "./src/public-api.ts"
   },
+  "version": "2026.9.1-pre",
   "dependencies": {
-	"html2canvas": "^1.4.1",
-    "tslib": "*"
+    "html2canvas": "^1.4.1"
   },
   "license": "MIT",
   "repository": {

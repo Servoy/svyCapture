@@ -1,36 +1,41 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "cli": {
-    "analytics": "c73821cc-c3cd-481c-a275-0657b4a6c943"
+    "analytics": "c73821cc-c3cd-481c-a275-0657b4a6c943",
+    "packageManager": "pnpm"
   },
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "@servoy/ngdesktoputils": {
+    "@servoy/svycapture": {
       "projectType": "library",
       "root": "projects/svycapture",
-      "sourceRoot": "projects/svycapture/src",
+      "sourceRoot": "projects/svycapture",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/svycapture/tsconfig.lib.json",
-            "project": "projects/svycapture/ng-package.json"
+            "outputPath": "dist/servoy/svycapture",
+            "allowedNonPeerDependencies": [
+              "html2canvas"
+            ]
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/svycapture/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/svycapture/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           }
         },
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/svycapture/tsconfig.spec.json"
+            "tsConfig": "projects/svycapture/tsconfig.spec.json",
+            "runnerConfig": "vitest-base.config.ts"
           }
         },
         "lint": {
